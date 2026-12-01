@@ -4,6 +4,9 @@
   "description": "Standalone MCP Server for Mini Game Hub",
   "type": "module",
   "main": "index.js",
+  "bin": {
+    "minigame-hub-mcp": "./index.js"
+  },
   "scripts": {
     "start": "node index.js"
   },
