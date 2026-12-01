@@ -1,0 +1,10 @@
+bin/
+obj/
+publish/
+publish_staging/
+*.exe
+*.dll
+*.pdb
+node_modules/
+.env
+.vs/

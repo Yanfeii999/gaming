@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "minigame-hub-mcp": {
+      "command": "node",
+      "args": ["d:\\game\\mcp-server\\index.js"]
+    }
+  }
+}
