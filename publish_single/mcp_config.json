@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "minigame-hub-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "d:\\game\\mcp-server"
+      ]
+    }
+  }
+}
