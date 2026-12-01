@@ -1,0 +1,70 @@
+<UserControl x:Class="MiniGameHub.Views.DuckRaceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+             Focusable="True"
+             KeyDown="UserControl_KeyDown">
+    <Grid MaxWidth="1040">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="🦆 ĐUA VỊT" Foreground="#FFD13B" FontSize="22" FontWeight="ExtraBold" VerticalAlignment="Center"/>
+                <TextBlock Text="  (Ctrl+Enter để bắt đầu nhanh)" Foreground="#CBB6FF" FontSize="12" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource SmallChipButtonStyle}" Content="🔀 Xáo trộn" Click="BtnShuffle_Click" Margin="0,0,8,0"/>
+                <Button Style="{StaticResource SmallChipButtonStyle}" Content="⚙ Thiết lập" Click="BtnLobby_Click" Margin="0,0,8,0"/>
+                <Button Style="{StaticResource SmallChipButtonStyle}" Content="🏠 PHÒNG" Click="BtnRoom_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Live Leaderboard & Timer Bar -->
+        <Border Grid.Row="1" Background="#2B1454" BorderBrush="#8C52FF" BorderThickness="1.5" CornerRadius="12" Padding="12,8" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="🏅 Xếp hạng: " Foreground="#FFD13B" FontWeight="Bold" FontSize="13" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock x:Name="TxtLiveRanking" Text="Đang tải sân đua 3D..." Foreground="White" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+                <Border Grid.Column="1" Background="#1D0E38" BorderBrush="#FFD13B" BorderThickness="1.2" CornerRadius="8" Padding="10,4" Margin="10,0,0,0">
+                    <TextBlock x:Name="TxtCountdown" Text="⏳ Còn lại: 00:30" Foreground="#FFD13B" FontWeight="ExtraBold" FontSize="14"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- 3D WebView2 Track -->
+        <Border Grid.Row="2" BorderBrush="#FFD13B" BorderThickness="2" CornerRadius="0" MinHeight="360">
+            <wv2:WebView2 x:Name="RaceWebView"/>
+        </Border>
+
+        <!-- Bottom Controls -->
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <TextBlock Text="Thời gian:" Foreground="#EDE9FE" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <Button Style="{StaticResource SmallChipButtonStyle}" Content="⚡ 30s" Click="BtnPresetDuration_Click" Tag="30" Padding="9,5" Margin="0,0,5,0"/>
+                <Button Style="{StaticResource SmallChipButtonStyle}" Content="⏱ 10p" Click="BtnPresetDuration_Click" Tag="600" Padding="9,5" Margin="0,0,5,0"/>
+                <Button Style="{StaticResource SmallChipButtonStyle}" Content="⏱ 15p" Click="BtnPresetDuration_Click" Tag="900" Padding="9,5" Margin="0,0,8,0"/>
+                <TextBox x:Name="TxtCustomMinutes" Width="46" Height="28" Text="10" TextAlignment="Center" VerticalContentAlignment="Center"
+                         Background="#221042" Foreground="#FFD13B" BorderBrush="#8C52FF" BorderThickness="1.2" FontWeight="Bold" Margin="0,0,4,0"/>
+                <TextBlock Text="phút" Foreground="#DDD0FF" FontSize="12" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <Button Style="{StaticResource SmallChipButtonStyle}" Content="Đặt" Click="BtnApplyCustomMinutes_Click" Padding="9,5"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="BtnStartRace" Style="{StaticResource GoldButtonStyle}" Content="🏁 BẮT ĐẦU ĐUA" Width="200" Click="BtnStartRace_Click" Margin="0,0,8,0"/>
+                <Button x:Name="BtnPauseResume" Style="{StaticResource PurpleButtonStyle}" Content="⏸ Tạm dừng" MinWidth="140" Click="BtnPauseResume_Click" IsEnabled="False" Margin="0,0,8,0"/>
+                <Button Style="{StaticResource PurpleButtonStyle}" Content="🔄 Đặt lại" Click="BtnResetRace_Click" Width="115"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,50 @@
+<UserControl x:Class="MiniGameHub.Views.RandomPickerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid MaxWidth="900">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock x:Name="TxtRemaining" Text="Còn lại: 5 mục" Foreground="#FFD13B" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource SmallChipButtonStyle}" Content="⚙ Thiết lập" Click="BtnLobby_Click" Margin="0,0,8,0"/>
+                <Button Style="{StaticResource SmallChipButtonStyle}" Content="🏠 PHÒNG" Click="BtnRoom_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Background="#341B63" BorderBrush="#FFD13B" BorderThickness="2.5" CornerRadius="24" Padding="32">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="🎡 QUAY NGẪU NHIÊN" FontSize="22" FontWeight="ExtraBold" Foreground="#D4C2FF" HorizontalAlignment="Center"/>
+
+                <Border Grid.Row="1" Background="#210F42" BorderBrush="#8C52FF" BorderThickness="2" CornerRadius="20" Margin="0,20" Padding="24">
+                    <TextBlock x:Name="TxtDisplay"
+                               Text="Sẵn sàng!"
+                               Foreground="#FFD13B"
+                               FontSize="42"
+                               FontWeight="ExtraBold"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Border>
+
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="BtnSpin" Style="{StaticResource GoldButtonStyle}" Content="🎯 QUAY NGAY" Width="210" Click="BtnSpin_Click" Margin="0,0,12,0"/>
+                    <Button x:Name="BtnRemoveWinner" Style="{StaticResource PurpleButtonStyle}" Content="🗑 Loại mục vừa trúng" Click="BtnRemoveWinner_Click" IsEnabled="False"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TextBlock x:Name="TxtStatus" Grid.Row="2" Text="Nhấn QUAY NGAY để bắt đầu!" Foreground="#D4C2FF" FontSize="14" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+    </Grid>
+</UserControl>

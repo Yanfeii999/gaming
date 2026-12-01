@@ -1,0 +1,77 @@
+<UserControl x:Class="MiniGameHub.Views.LotteryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid MaxWidth="960">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="TxtPoolCount" Text="Còn lại: 6 mục" Foreground="#FFD13B" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                <CheckBox x:Name="ChkRemoveWinner" Content="Loại bỏ mục đã trúng sau mỗi lượt"
+                          Foreground="#DDD0FF" FontSize="13" Margin="20,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource SmallChipButtonStyle}" Content="⚙ Thiết lập" Click="BtnLobby_Click" Margin="0,0,8,0"/>
+                <Button Style="{StaticResource SmallChipButtonStyle}" Content="🏠 PHÒNG" Click="BtnRoom_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.45*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Text/Item Lottery Card -->
+            <Border Grid.Column="0" Background="#341B63" BorderBrush="#FFD13B" BorderThickness="2.5" CornerRadius="24" Padding="28">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="🎟 BỐC THĂM CHỮ / MỤC" FontSize="22" FontWeight="ExtraBold" Foreground="#D4C2FF" HorizontalAlignment="Center"/>
+
+                    <Border Grid.Row="1" Margin="0,20" Padding="24" CornerRadius="20"
+                            Background="#210F42" BorderBrush="#FFD13B" BorderThickness="3">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FFD13B" BlurRadius="22" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <TextBlock x:Name="TxtBall"
+                                   Text="Sẵn sàng bốc thăm!"
+                                   Foreground="#FFD13B"
+                                   FontSize="36"
+                                   FontWeight="ExtraBold"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+
+                    <Button x:Name="BtnDraw" Grid.Row="2" Style="{StaticResource GoldButtonStyle}"
+                            Content="🎟 BỐC THĂM NGAY" Width="230" Click="BtnDraw_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- History -->
+            <Border Grid.Column="2" Background="#2B1454" BorderBrush="#8C52FF" BorderThickness="2" CornerRadius="20" Padding="18">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="📜 Lịch sử đã bốc trúng" Foreground="#FFD13B" FontSize="17" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <ListBox x:Name="LstHistory" Grid.Row="1" Background="Transparent" BorderThickness="0" Foreground="White" FontSize="14"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <TextBlock x:Name="TxtStatus" Grid.Row="2" Text="Nhấn BỐC THĂM NGAY để chọn ngẫu nhiên 1 mục từ danh sách!" Foreground="#D4C2FF" FontSize="14" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+    </Grid>
+</UserControl>
